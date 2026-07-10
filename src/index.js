@@ -1,9 +1,11 @@
+import "./style.css";
+
+let location = "";
+
 function convertCamel(str) {
   const spaced = str.replace(/([A-Z])/g, " $1").toLowerCase();
   return spaced.charAt(0).toUpperCase() + spaced.slice(1).trim();
 }
-
-const location = "Singapore";
 
 async function getWeather(location) {
   try {
@@ -38,5 +40,13 @@ function printWeather(forecastData) {
   }
 }
 
-const data = await getWeather(location);
-if (data) printWeather(data);
+const form = document.querySelector("form");
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const locationValue = document.querySelector("input").value;
+  location = locationValue;
+
+  getWeather(locationValue).then((data) => {
+    printWeather(data);
+  });
+});

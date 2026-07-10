@@ -76,3 +76,8 @@ h6 {
   --clr-dark-blue: #1c2c82;
   --clr-orange: #ce350e;
 }
+
+button[type="submit"] {
+  visibility: hidden;
+  pointer-events: none;
+}
