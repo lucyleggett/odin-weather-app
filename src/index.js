@@ -1,9 +1,10 @@
 import "./style.css";
-import { init } from "./autocomplete.js";
+import { initAutocomplete } from "./autocomplete.js";
+import { initWeatherIcons, printWeather } from "./display.js";
 
-let location = "";
+initWeatherIcons();
 
-init((selectedCity) => {
+initAutocomplete((selectedCity) => {
   console.log(`Autocomplete selected: ${selectedCity}`);
   getWeather(selectedCity).then((data) => {
     printWeather(data);
@@ -14,11 +15,6 @@ function fetchAndRenderWeather(targetLocation) {
   getWeather(targetLocation).then((data) => {
     printWeather(data);
   })
-}
-
-function convertCamel(str) {
-  const spaced = str.replace(/([A-Z])/g, " $1").toLowerCase();
-  return spaced.charAt(0).toUpperCase() + spaced.slice(1).trim();
 }
 
 async function getWeather(location) {
@@ -47,34 +43,6 @@ async function getWeather(location) {
   }
 }
 
-function printWeather(forecastData) {
-  if (!forecastData) return;
-  location =
-    forecastData.address.charAt(0).toUpperCase() +
-    forecastData.address.slice(1).replace(/,\s*[A-Z]{2},/, ",");
-  const city = location.split(",")[0];
-  const country = location.split(", ")[1];
-
-  const cityH1 = document.querySelector(".city");
-  cityH1.textContent = city;
-
-  const countryH2 = document.querySelector(".country");
-  countryH2.textContent = country;
-
-  const tempH1 = document.querySelector(".temperature");
-  tempH1.textContent = forecastData.temperature;
-
-  const conditionsH2 = document.querySelector(".conditions");
-  conditionsH2.textContent = forecastData.conditions;
-  document.querySelector(".degrees").textContent = "°F";
-
-  for (const [key, value] of Object.entries(forecastData).slice(1)) {
-    const sentenceCase = convertCamel(key);
-    const message = `${sentenceCase}: ${value}`;
-    console.log(message);
-  }
-}
-
 const form = document.querySelector("form");
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -82,7 +50,6 @@ form.addEventListener("submit", (event) => {
   const locationValue = autocompleteElement ? autocompleteElement.value : "";
 
   if (locationValue.trim() !== "") {
-    location = locationValue;
     fetchAndRenderWeather(locationValue);
   }
 });

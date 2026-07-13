@@ -4,21 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Weather App</title>
-    <link rel="stylesheet" href="https://flaticon.com" />
+    <link rel="stylesheet" href="https://www.flaticon.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link href="https://googleapis.com" rel="stylesheet" />
   </head>
   <body>
     <div class="container">
-      <form action="get">
+      <form>
         <label for="location" class="sr-only">Search by city: </label>
         <div class="search-bar">
           <div class="search-icon">
@@ -64,7 +58,32 @@
               <h2 class="conditions"></h2>
             </div>
           </div>
-          <h2 class="temperature"></h2>
+        </div>
+        <div class="details">
+          <div class="flex-wrapper chance-of-rain">
+            <div class="animation-wrapper"></div>
+            <p></p>
+          </div>
+          <div class="flex-wrapper type-of-rain">
+            <div class="animation-wrapper"></div>
+            <p></p>
+          </div>
+          <div class="flex-wrapper humidity">
+            <div class="animation-wrapper"></div>
+            <p></p>
+          </div>
+          <div class="flex-wrapper sunrise">
+            <div class="animation-wrapper"></div>
+            <p></p>
+          </div>
+          <div class="flex-wrapper sunset">
+            <div class="animation-wrapper"></div>
+            <p></p>
+          </div>
+          <div class="flex-wrapper feels-like">
+            <div class="animation-wrapper"></div>
+            <p></p>
+          </div>
         </div>
       </div>
     </div>

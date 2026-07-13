@@ -11,7 +11,7 @@ export default {
     clean: true,
     publicPath: "auto",
   },
-  devtool: "eval-source-map",
+  devtool: "source-map",
   devServer: {
     watchFiles: ["./src/index.html"],
   },

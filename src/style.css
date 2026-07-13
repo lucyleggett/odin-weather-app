@@ -197,3 +197,12 @@ h3 {
 .degrees {
   color: white;
 }
+
+.details {
+  display: grid;
+  grid-template-columns: clamp(100px, 10em, 150px) auto;
+}
+
+.flex-wrapper {
+  height: 200px;
+}

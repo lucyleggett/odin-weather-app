@@ -1,6 +1,6 @@
 import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
 
-export async function init(onCitySelectCallback) {
+export async function initAutocomplete(onCitySelectCallback) {
   setOptions({
     key: "AIzaSyCCU4RYvHHK4o_J9TQIaLwKDopNc6iEuKQ",
   });

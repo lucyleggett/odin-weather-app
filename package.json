@@ -36,6 +36,8 @@
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^2.1.1",
-    "date-fns": "^4.4.0"
+    "@meteocons/lottie": "^0.1.0",
+    "date-fns": "^4.4.0",
+    "lottie-web": "^5.13.0"
   }
 }
