@@ -1,6 +1,20 @@
 import "./style.css";
+import { init } from "./autocomplete.js";
 
 let location = "";
+
+init((selectedCity) => {
+  console.log(`Autocomplete selected: ${selectedCity}`);
+  getWeather(selectedCity).then((data) => {
+    printWeather(data);
+  });
+});
+
+function fetchAndRenderWeather(targetLocation) {
+  getWeather(targetLocation).then((data) => {
+    printWeather(data);
+  })
+}
 
 function convertCamel(str) {
   const spaced = str.replace(/([A-Z])/g, " $1").toLowerCase();
@@ -14,7 +28,7 @@ async function getWeather(location) {
     );
     const weatherData = await response.json();
     const currentConditions = weatherData.currentConditions;
-    console.log(weatherData)
+    console.log(weatherData);
 
     let forecastData = {
       address: weatherData.resolvedAddress,
@@ -64,11 +78,11 @@ function printWeather(forecastData) {
 const form = document.querySelector("form");
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const locationValue = document.querySelector("input").value;
-  location = locationValue;
+  const autocompleteElement = document.getElementById("location");
+  const locationValue = autocompleteElement ? autocompleteElement.value : "";
 
-  getWeather(locationValue).then((data) => {
-    printWeather(data);
-    form.reset();
-  });
+  if (locationValue.trim() !== "") {
+    location = locationValue;
+    fetchAndRenderWeather(locationValue);
+  }
 });

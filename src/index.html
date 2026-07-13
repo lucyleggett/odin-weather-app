@@ -38,7 +38,14 @@
               />
             </svg>
           </div>
-          <input type="text" class="search" id="location" name="location" />
+          <gmp-place-autocomplete
+            id="location"
+            class="search"
+            requested-types="(cities)"
+            no-input-icon
+          >
+          </gmp-place-autocomplete>
+          <div class="result-box"></div>
         </div>
         <button type="submit">Search</button>
       </form>
