@@ -33,6 +33,7 @@ async function getWeather(location) {
 }
 
 function printWeather(forecastData) {
+  if (!forecastData) return;
   location = forecastData.address.charAt(0).toUpperCase() + forecastData.address.slice(1);
   console.log(`Today's weather in ${location} ↓`);
 
