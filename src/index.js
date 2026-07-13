@@ -14,6 +14,7 @@ async function getWeather(location) {
     );
     const weatherData = await response.json();
     const currentConditions = weatherData.currentConditions;
+    console.log(weatherData)
 
     let forecastData = {
       address: weatherData.resolvedAddress,
@@ -34,8 +35,24 @@ async function getWeather(location) {
 
 function printWeather(forecastData) {
   if (!forecastData) return;
-  location = forecastData.address.charAt(0).toUpperCase() + forecastData.address.slice(1);
-  console.log(`Today's weather in ${location} ↓`);
+  location =
+    forecastData.address.charAt(0).toUpperCase() +
+    forecastData.address.slice(1).replace(/,\s*[A-Z]{2},/, ",");
+  const city = location.split(",")[0];
+  const country = location.split(", ")[1];
+
+  const cityH1 = document.querySelector(".city");
+  cityH1.textContent = city;
+
+  const countryH2 = document.querySelector(".country");
+  countryH2.textContent = country;
+
+  const tempH1 = document.querySelector(".temperature");
+  tempH1.textContent = forecastData.temperature;
+
+  const conditionsH2 = document.querySelector(".conditions");
+  conditionsH2.textContent = forecastData.conditions;
+  document.querySelector(".degrees").textContent = "°F";
 
   for (const [key, value] of Object.entries(forecastData).slice(1)) {
     const sentenceCase = convertCamel(key);
@@ -52,5 +69,6 @@ form.addEventListener("submit", (event) => {
 
   getWeather(locationValue).then((data) => {
     printWeather(data);
+    form.reset();
   });
 });
