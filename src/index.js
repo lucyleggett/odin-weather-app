@@ -16,6 +16,7 @@ async function getWeather(location) {
     const currentConditions = weatherData.currentConditions;
 
     let forecastData = {
+      address: weatherData.resolvedAddress,
       conditions: currentConditions.conditions,
       temperature: currentConditions.temp,
       feelsLike: currentConditions.feelslike,
@@ -32,8 +33,10 @@ async function getWeather(location) {
 }
 
 function printWeather(forecastData) {
+  location = forecastData.address.charAt(0).toUpperCase() + forecastData.address.slice(1);
   console.log(`Today's weather in ${location} ↓`);
-  for (const [key, value] of Object.entries(forecastData)) {
+
+  for (const [key, value] of Object.entries(forecastData).slice(1)) {
     const sentenceCase = convertCamel(key);
     const message = `${sentenceCase}: ${value}`;
     console.log(message);
