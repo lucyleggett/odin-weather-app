@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Weather App</title>
-    <link rel="stylesheet" href="https://flaticon.com" />
+    <link rel="stylesheet" href="https://www.flaticon.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,7 +18,7 @@
   <link href="styles.css" rel="stylesheet"></head>
   <body>
     <div class="container">
-      <form action="get">
+      <form>
         <label for="location" class="sr-only">Search by city: </label>
         <div class="search-bar">
           <div class="search-icon">
@@ -38,16 +38,19 @@
               />
             </svg>
           </div>
-          <input
-            type="text"
-            class="search"
+          <gmp-place-autocomplete
             id="location"
-            name="location"
-            autocomplete="off"
-          />
-          <div class="result-box">
-
-          </div>
+            class="search"
+            requested-types="(cities)"
+            no-input-icon
+          >
+          </gmp-place-autocomplete>
+          <p>°F</p>
+          <button class="toggle" type="button">
+            <img class="toggle-on disabled" src="e5b5379779b1b5300111.svg" alt="Toggle on icon" />
+            <img class="toggle-off" src="41c003fa41a6e16a454f.svg" alt="Toggle off icon">
+          </button>
+          <p>°C</p>
         </div>
         <button type="submit">Search</button>
       </form>
@@ -66,12 +69,52 @@
               <h2 class="conditions"></h2>
             </div>
           </div>
-          <h2 class="temperature"></h2>
+        </div>
+        <div class="details">
+          <div class="flex-wrapper chance-of-rain">
+            <div class="animation-wrapper"></div>
+            <div class="text-flex">
+              <p class="value"></p>
+              <p class="subtitle">chance of rain</p>
+            </div>
+          </div>
+          <div class="flex-wrapper humidity">
+            <div class="animation-wrapper"></div>
+            <div class="text-flex">
+              <p class="value"></p>
+              <p class="subtitle">humidity</p>
+            </div>
+          </div>
+          <div class="flex-wrapper wind-speed">
+            <div class="animation-wrapper"></div>
+            <div class="text-flex">
+              <p class="value"></p>
+              <p class="subtitle">wind speed</p>
+            </div>
+          </div>
+          <div class="flex-wrapper sunrise">
+            <div class="animation-wrapper"></div>
+            <div class="text-flex">
+              <p class="value"></p>
+              <p class="subtitle">sunrise</p>
+            </div>
+          </div>
+          <div class="flex-wrapper sunset">
+            <div class="animation-wrapper"></div>
+            <div class="text-flex">
+              <p class="value"></p>
+              <p class="subtitle">sunset</p>
+            </div>
+          </div>
+          <div class="flex-wrapper uv-index">
+            <div class="animation-wrapper"></div>
+            <div class="text-flex">
+              <p class="value"></p>
+              <p class="subtitle">UV index</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <script async defer
-        src=`https://googleapis.com/maps/api/js?key=AIzaSyCCU4RYvHHK4o_J9TQIaLwKDopNc6iEuKQ&libraries=places&callback=initAutocomplete`>
-    </script>
   <script defer src="main.js"></script></body>
 </html>
