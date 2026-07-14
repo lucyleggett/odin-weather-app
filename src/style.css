@@ -59,42 +59,45 @@ h6 {
   --ff-momo-trust: "Momo Trust Display", sans-serif;
   --ff-quicksand: "Quicksand", sans-serif;
 
-  --fs-body: 18px;
-  --fs-checklist: 16px;
-  --fs-h1: clamp(50px, 4em, 80px);
-  --fs-h2: 27px;
-  --fs-h3: 22px;
-  --fs-subtitle: 14px;
+  --fs-body: clamp(16px, 1vw, 20px);
+  --fs-subtitle: clamp(14px, 0.9vw, 20px);
+  --fs-h1: clamp(22px, 8vw, 80px);
+  --fs-h2: clamp(18px, 5vw, 30px);
+  --fs-h3: clamp(18px, 4vw, 25px);
 
   --fw-bold: 700;
   --fw-light: 200;
 
-  --clr-white: #ffffff;
-  --clr-light-grey: #cacaca;
-  --clr-black: #000000;
-  --clr-green: #3e8235;
-  --clr-purple: #7e5cbc;
-  --clr-pink: #c6246e;
-  --clr-dark-blue: #1c2c82;
-  --clr-orange: #ce350e;
+  --clr-dark: #012127;
+  --clr-mid: #0b3a43;
+  --clr-light: rgb(138, 179, 186);
+  --clr-white: white;
 }
 
 :root {
-  background-color: #012127;
-  color: white;
+  background-color: var(--clr-dark);
+  color: var(--clr-white);
 }
 
 body {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  min-width: 300px;
   height: 100vh;
-  width: clamp(370px, 100vw, 800px);
+  height: 100dvh;
   margin: 0 auto;
   font-family: var(--ff-quicksand);
+  font-size: var(--fs-body);
 }
 
 .container {
   display: flex;
+  align-items: center;
   flex-direction: column;
   padding: 20px;
+  width: 100%;
+  max-width: 800px;
 }
 
 .sr-only {
@@ -122,8 +125,8 @@ body {
   border-radius: 20px;
   padding: 10px 10px 10px 48px;
   font-size: var(--fs-h3);
-  background-color: #0b3a43;
-  color: white;
+  background-color: var(--clr-mid);
+  color: var(--clr-white);
 }
 
 #location::part(focus-ring) {
@@ -135,21 +138,29 @@ body {
 .search-bar {
   position: relative;
   display: flex;
+  width: 100%;
   align-items: center;
   gap: 10px;
+}
+
+form {
   width: 100%;
 }
 
 gmp-place-autocomplete {
   flex-grow: 1;
+  flex-shrink: 1;
   display: block;
+  font-family: var(--fs-body);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .search-icon {
   position: absolute;
   top: 0px;
   left: 2px;
-  color: white;
+  color: var(--clr-white);
   width: 50px;
 }
 
@@ -160,7 +171,6 @@ button[type="submit"] {
 
 button.toggle {
   display: flex;
-  flex-shrink: 0;
   height: 50px;
   margin-left: 2px;
   border-radius: 50%;
@@ -172,7 +182,7 @@ button.toggle {
 .search-bar > p {
   font-family: var(--ff-momo-trust);
   font-size: var(--fs-h2);
-  color: rgb(138, 179, 186);
+  color: var(--clr-light);
 }
 
 .weather-container {
@@ -194,7 +204,8 @@ h1 {
 
 h2 {
   font-size: var(--fs-h2);
-  color: rgb(138, 179, 186);
+  color: var(--clr-light);
+  white-space: nowrap;
 }
 
 h3 {
@@ -220,40 +231,73 @@ h3 {
   align-items: flex-end;
 }
 
+.conditions {
+  text-align: right;
+}
+
 .temp-wrapper {
   display: flex;
 }
 
 .degrees {
-  color: white;
+  color: var(--clr-white);
 }
 
 .details {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto;
   gap: 15px;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 40px;
+}
+
+@media (min-width: 600px) {
+  .details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.details > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding-right: clamp(8px, 9%, 18px);
+  padding-left: 2px;
+  background-color: #0b3a43;
+  border-radius: 15px;
 }
 
 .animation-wrapper {
-  width: clamp(100px, 1vw, 150px);
-}
-
-p.value {
-  font-family: var(--ff-momo-trust);
-  font-size: var(--fs-h3);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  aspect-ratio: 1 / 1;
 }
 
 .flex-wrapper {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+p.value {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--ff-momo-trust);
+  font-size: clamp(16px, 3vw, 25px);
+  white-space: nowrap;
 }
 
 p.subtitle {
+  grid-column: 2;
+  grid-row: 2;
   font-size: var(--fs-subtitle);
-  color:#829194;
+  color: var(--clr-light);
+  white-space: nowrap;
 }
 
 .disabled {

@@ -17,7 +17,7 @@ loadLocalWeather();
 initWeatherIcons();
 
 initAutocomplete((selectedCity) => {
-  fetchAndRenderWeather(tempMeasure, selectedCity);
+  fetchAndRenderWeather("C", selectedCity);
 });
 
 function fetchAndRenderWeather(tempMeasure, targetLocation) {
