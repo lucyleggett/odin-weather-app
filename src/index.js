@@ -5,10 +5,7 @@ import { initWeatherIcons, printWeather } from "./display.js";
 initWeatherIcons();
 
 initAutocomplete((selectedCity) => {
-  console.log(`Autocomplete selected: ${selectedCity}`);
-  getWeather(selectedCity).then((data) => {
-    printWeather(data);
-  });
+  fetchAndRenderWeather(selectedCity);
 });
 
 function fetchAndRenderWeather(targetLocation) {
@@ -32,7 +29,6 @@ async function getWeather(location) {
       temperature: currentConditions.temp,
       feelsLike: currentConditions.feelslike,
       chanceOfRain: currentConditions.precipprob,
-      typeOfRain: currentConditions.preciptype,
       sunrise: currentConditions.sunrise,
       sunset: currentConditions.sunset,
       humidity: currentConditions.humidity,
