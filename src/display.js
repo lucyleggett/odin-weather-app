@@ -82,9 +82,11 @@ export function printWeather(forecastData) {
   const tempH1 = document.querySelector(".temperature");
   tempH1.textContent = forecastData.temperature;
 
+  const tempH2 = document.querySelector("h2.degrees");
+  forecastData.temperatureMeasure === "celcius" ? tempH2.textContent = "°C" : tempH2.textContent = "°F"
+
   const conditionsH2 = document.querySelector(".conditions");
   conditionsH2.textContent = forecastData.conditions;
-  document.querySelector(".degrees").textContent = "°F";
 
   const chanceOfRainP = document.querySelector(".chance-of-rain > .text-flex > p");
   const rainProbability = forecastData.chanceOfRain;

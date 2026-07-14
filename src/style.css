@@ -109,10 +109,6 @@ body {
   border: 0;
 }
 
-form {
-  width: 100%;
-}
-
 .icon {
   position: absolute;
   top: 18px;
@@ -136,14 +132,47 @@ form {
   outline: none;
 }
 
-.search-icon {
+.search-bar {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+gmp-place-autocomplete {
+  flex-grow: 1;
+  display: block;
+}
+
+.search-icon {
+  position: absolute;
+  top: 0px;
+  left: 2px;
   color: white;
+  width: 50px;
 }
 
 button[type="submit"] {
   visibility: hidden;
   pointer-events: none;
+}
+
+button.toggle {
+  display: flex;
+  flex-shrink: 0;
+  height: 50px;
+  margin-left: 2px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.search-bar > p {
+  font-family: var(--ff-momo-trust);
+  font-size: var(--fs-h2);
+  color: rgb(138, 179, 186);
 }
 
 .weather-container {
@@ -225,4 +254,8 @@ p.value {
 p.subtitle {
   font-size: var(--fs-subtitle);
   color:#829194;
+}
+
+.disabled {
+  display: none;
 }

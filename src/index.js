@@ -1,39 +1,49 @@
 import "./style.css";
 import { initWeatherIcons, printWeather } from "./display.js";
-import { fetchCoords, reverseGeocode, getUserLocation, initAutocomplete } from "./gm-api.js";
+import {
+  fetchCoords,
+  reverseGeocode,
+  getUserLocation,
+  initAutocomplete,
+} from "./gm-api.js";
 
 async function loadLocalWeather() {
   const coords = await fetchCoords();
   const address = await reverseGeocode(coords);
-  fetchAndRenderWeather(address);
+  fetchAndRenderWeather("C", address);
 }
 
 loadLocalWeather();
 initWeatherIcons();
 
 initAutocomplete((selectedCity) => {
-  fetchAndRenderWeather(selectedCity);
+  fetchAndRenderWeather(tempMeasure, selectedCity);
 });
 
-function fetchAndRenderWeather(targetLocation) {
-  getWeather(targetLocation).then((data) => {
+function fetchAndRenderWeather(tempMeasure, targetLocation) {
+  getWeather(tempMeasure, targetLocation).then((data) => {
     printWeather(data);
-  })
+  });
 }
 
-async function getWeather(location) {
+function fahrenheitToCelsius(fahrenheit) {
+  const conversion = ((fahrenheit - 32) * 5) / 9;
+  const rounded = Math.round(conversion * 10) / 10;
+
+  return rounded;
+}
+
+async function getWeather(tempMeasure, location) {
   try {
     const response = await fetch(
       `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=PRX3YGK8BQF8AKALJ3T4JK23T`,
     );
     const weatherData = await response.json();
     const currentConditions = weatherData.currentConditions;
-    console.log(weatherData);
 
     let forecastData = {
       address: weatherData.resolvedAddress,
       conditions: currentConditions.conditions,
-      temperature: currentConditions.temp,
       feelsLike: currentConditions.feelslike,
       chanceOfRain: currentConditions.precipprob,
       sunrise: currentConditions.sunrise,
@@ -42,6 +52,17 @@ async function getWeather(location) {
       uvIndex: currentConditions.uvindex,
       windSpeed: currentConditions.windspeed,
     };
+
+    if (tempMeasure === "C") {
+      forecastData.temperature = fahrenheitToCelsius(currentConditions.temp);
+      forecastData.temperatureMeasure = "celcius";
+    } else {
+      forecastData.temperature = currentConditions.temp;
+      forecastData.temperatureMeasure = "fahrenheit";
+    }
+
+    console.log(forecastData);
+
     return forecastData;
   } catch (error) {
     console.error("Captured Error:", error.message);
@@ -56,5 +77,22 @@ form.addEventListener("submit", (event) => {
 
   if (locationValue.trim() !== "") {
     fetchAndRenderWeather(locationValue);
+  }
+});
+
+const tempToggle = document.querySelector(".toggle");
+tempToggle.addEventListener("click", (event) => {
+  const toggleOn = document.querySelector(".toggle-on");
+  const toggleOff = document.querySelector(".toggle-off");
+
+  const currLocation = `${document.querySelector("h1.city").textContent}, ${document.querySelector("h2.country").textContent}`;
+
+  toggleOn.classList.toggle("disabled");
+  toggleOff.classList.toggle("disabled");
+
+  if (toggleOn.classList.contains("disabled")) {
+    fetchAndRenderWeather("C", currLocation);
+  } else {
+    fetchAndRenderWeather("F", currLocation);
   }
 });
