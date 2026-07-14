@@ -63,7 +63,8 @@ h6 {
   --fs-checklist: 16px;
   --fs-h1: clamp(50px, 4em, 80px);
   --fs-h2: 27px;
-  --fs-h3: 20px;
+  --fs-h3: 22px;
+  --fs-subtitle: 14px;
 
   --fw-bold: 700;
   --fw-light: 200;
@@ -204,18 +205,24 @@ h3 {
   grid-template-columns: repeat(3, 1fr);
   gap: 15px;
   justify-content: center;
+  margin-top: 20px;
 }
 
 .animation-wrapper {
   width: clamp(100px, 1vw, 150px);
 }
 
-.flex-wrapper > p {
+p.value {
+  font-family: var(--ff-momo-trust);
   font-size: var(--fs-h3);
 }
 
 .flex-wrapper {
   display: flex;
   align-items: center;
-  height: 100px;
+}
+
+p.subtitle {
+  font-size: var(--fs-subtitle);
+  color:#829194;
 }

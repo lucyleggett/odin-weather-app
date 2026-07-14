@@ -69,17 +69,17 @@ export function printWeather(forecastData) {
   conditionsH2.textContent = forecastData.conditions;
   document.querySelector(".degrees").textContent = "°F";
 
-  const chanceOfRainP = document.querySelector(".chance-of-rain > p");
+  const chanceOfRainP = document.querySelector(".chance-of-rain > .text-flex > p");
   const rainProbability = forecastData.chanceOfRain;
   !rainProbability ? chanceOfRainP.textContent = "0%" : chanceOfRainP.textContent = `${rainProbability}%`;
 
-  const humidityP = document.querySelector(".humidity > p");
+  const humidityP = document.querySelector(".humidity > .text-flex > p");
   humidityP.textContent = `${forecastData.humidity}%`;
 
-  const sunriseP = document.querySelector(".sunrise > p");
+  const sunriseP = document.querySelector(".sunrise > .text-flex > p");
   sunriseP.textContent = forecastData.sunrise.slice(0, 5);
 
-  const sunsetP = document.querySelector(".sunset > p");
+  const sunsetP = document.querySelector(".sunset > .text-flex > p");
   sunsetP.textContent = forecastData.sunset.slice(0, 5);
 
   for (const [key, value] of Object.entries(forecastData).slice(1)) {
