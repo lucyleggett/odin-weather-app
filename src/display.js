@@ -4,7 +4,6 @@ import sunriseAnimation from "@meteocons/lottie/fill/sunrise.json";
 import sunsetAnimation from "@meteocons/lottie/fill/sunset.json";
 import windAnimation from "@meteocons/lottie/fill/wind.json";
 import humidityAnimation from "@meteocons/lottie/fill/humidity.json";
-import raindropsAnimation from "@meteocons/lottie/fill/raindrops.json";
 
 export function initWeatherIcons() {
   const container1 = document.querySelector(".chance-of-rain");
@@ -15,14 +14,6 @@ export function initWeatherIcons() {
     loop: true,
     autoplay: true,
     animationData: rainAnimation,
-  });
-
-  lottie.loadAnimation({
-    container: document.querySelector(".type-of-rain > div"),
-    renderer: "svg",
-    loop: true,
-    autoplay: true,
-    animationData: raindropsAnimation,
   });
 
   lottie.loadAnimation({
@@ -79,19 +70,17 @@ export function printWeather(forecastData) {
   document.querySelector(".degrees").textContent = "°F";
 
   const chanceOfRainP = document.querySelector(".chance-of-rain > p");
-  chanceOfRainP.textContent = forecastData.typeOfRain;
-
-  const typeOfRainP = document.querySelector(".type-of-rain > p");
-  typeOfRainP.textContent = forecastData.typeOfRain;
+  const rainProbability = forecastData.chanceOfRain;
+  !rainProbability ? chanceOfRainP.textContent = "0%" : chanceOfRainP.textContent = `${rainProbability}%`;
 
   const humidityP = document.querySelector(".humidity > p");
-  humidityP.textContent = forecastData.humidity;
+  humidityP.textContent = `${forecastData.humidity}%`;
 
   const sunriseP = document.querySelector(".sunrise > p");
-  sunriseP.textContent = forecastData.sunrise;
+  sunriseP.textContent = forecastData.sunrise.slice(0, 5);
 
   const sunsetP = document.querySelector(".sunset > p");
-  sunsetP.textContent = forecastData.sunset;
+  sunsetP.textContent = forecastData.sunset.slice(0, 5);
 
   for (const [key, value] of Object.entries(forecastData).slice(1)) {
     const sentenceCase = convertCamel(key);

@@ -2,7 +2,7 @@ import { setOptions, importLibrary } from "@googlemaps/js-api-loader";
 
 export async function initAutocomplete(onCitySelectCallback) {
   setOptions({
-    key: "AIzaSyCCU4RYvHHK4o_J9TQIaLwKDopNc6iEuKQ",
+    key: "AIzaSyDndqhPp0DdMiThLYgzFmioiMb4FPqTwjU",
   });
   
   await importLibrary("places");

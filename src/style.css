@@ -199,10 +199,23 @@ h3 {
 }
 
 .details {
+  width: 100%;
   display: grid;
-  grid-template-columns: clamp(100px, 10em, 150px) auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  justify-content: center;
+}
+
+.animation-wrapper {
+  width: clamp(100px, 1vw, 150px);
+}
+
+.flex-wrapper > p {
+  font-size: var(--fs-h3);
 }
 
 .flex-wrapper {
-  height: 200px;
+  display: flex;
+  align-items: center;
+  height: 100px;
 }
