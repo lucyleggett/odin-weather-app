@@ -39,6 +39,8 @@ async function getWeather(location) {
       sunrise: currentConditions.sunrise,
       sunset: currentConditions.sunset,
       humidity: currentConditions.humidity,
+      uvIndex: currentConditions.uvindex,
+      windSpeed: currentConditions.windspeed,
     };
     return forecastData;
   } catch (error) {

@@ -3,6 +3,7 @@ import rainAnimation from "@meteocons/lottie/fill/rain.json";
 import sunriseAnimation from "@meteocons/lottie/fill/sunrise.json";
 import sunsetAnimation from "@meteocons/lottie/fill/sunset.json";
 import windAnimation from "@meteocons/lottie/fill/wind.json";
+import uvAnimation from "@meteocons/lottie/fill/clear-day.json";
 import humidityAnimation from "@meteocons/lottie/fill/humidity.json";
 
 export function initWeatherIcons() {
@@ -38,6 +39,22 @@ export function initWeatherIcons() {
     loop: true,
     autoplay: true,
     animationData: humidityAnimation,
+  });
+
+  lottie.loadAnimation({
+    container: document.querySelector(".uv-index > div"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    animationData: uvAnimation,
+  });
+
+  lottie.loadAnimation({
+    container: document.querySelector(".wind-speed > div"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    animationData: windAnimation,
   });
 }
 
@@ -76,15 +93,15 @@ export function printWeather(forecastData) {
   const humidityP = document.querySelector(".humidity > .text-flex > p");
   humidityP.textContent = `${forecastData.humidity}%`;
 
+  const windSpeedP = document.querySelector(".wind-speed > .text-flex > p");
+  windSpeedP.textContent = `${forecastData.windSpeed} km/h`;
+
   const sunriseP = document.querySelector(".sunrise > .text-flex > p");
   sunriseP.textContent = forecastData.sunrise.slice(0, 5);
 
   const sunsetP = document.querySelector(".sunset > .text-flex > p");
   sunsetP.textContent = forecastData.sunset.slice(0, 5);
 
-  for (const [key, value] of Object.entries(forecastData).slice(1)) {
-    const sentenceCase = convertCamel(key);
-    const message = `${sentenceCase}: ${value}`;
-    console.log(message);
-  }
+  const uvIndexP = document.querySelector(".uv-index > .text-flex > p");
+  uvIndexP.textContent = forecastData.uvIndex;
 }
