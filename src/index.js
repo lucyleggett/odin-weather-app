@@ -1,7 +1,14 @@
 import "./style.css";
-import { initAutocomplete } from "./autocomplete.js";
 import { initWeatherIcons, printWeather } from "./display.js";
+import { fetchCoords, reverseGeocode, getUserLocation, initAutocomplete } from "./gm-api.js";
 
+async function loadLocalWeather() {
+  const coords = await fetchCoords();
+  const address = await reverseGeocode(coords);
+  fetchAndRenderWeather(address);
+}
+
+loadLocalWeather();
 initWeatherIcons();
 
 initAutocomplete((selectedCity) => {
